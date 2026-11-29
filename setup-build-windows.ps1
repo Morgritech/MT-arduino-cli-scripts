@@ -19,11 +19,12 @@ $SubHeadingColour = [ConsoleColor]::Blue
 $HeadingColour = [ConsoleColor]::Cyan
 
 # Directories and files.
+# (Use Join-Path as it handles path separators automatically e.g., out\arduino.cfg = out/arduino.cfg)
 
 $ScriptName = Split-Path $PSCommandPath -Leaf
 
 # Arduino CLI.
-$ArduinoCliDir = "$env:ProgramFiles\Arduino CLI" # C:\Program Files\Arduino CLI
+$ArduinoCliDir = Join-Path $env:ProgramFiles "Arduino CLI" # C:\Program Files\Arduino CLI
 $ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
 
 # File listing the arduino boards (in the form of FQBN). Cores will be extracted from the FQBN.
@@ -125,8 +126,9 @@ function Start-Build {
 
     # Replace ":" with "-" to create the build sub-folder with the board name.
     $BuildSubdir = $Board -replace ':','-'
+    $BuildPath = Join-Path $BuildDir $BuildSubdir
     # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
-    & $ArduinoCliExe compile -b $Board $SketchDir --clean --build-path "$BuildDir\$BuildSubdir" $BuildArgs
+    & $ArduinoCliExe compile -b $Board $SketchDir --clean --build-path $BuildPath $BuildArgs
   }
 
   Write-Host ""
