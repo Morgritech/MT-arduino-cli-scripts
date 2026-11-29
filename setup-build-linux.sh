@@ -87,6 +87,7 @@ install_dependencies() {
   "$ARDUINO_CLI_EXE" core update-index
 
   # Read one line at a time.
+  # Ignore blank lines (cat does this by default).
   for board in $(cat "$BOARDS_FILE") ; do
     # Split text which are separated by colon (:) into 1st (first), 2nd (second) and 3rd (third) argument.
     # Carriage return '\r' must also be removed in-case file was created in Windows.

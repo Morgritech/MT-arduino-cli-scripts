@@ -82,8 +82,10 @@ function Install-Dependencies {
   & $ArduinoCliExe core update-index
 
   # Read one line at a time.
+  #
   # Split text separated by colon (:).
   foreach ($Board in Get-Content $BoardsFile) {
+    # Ignore blank lines.
     if ([string]::IsNullOrWhiteSpace($Board)) { continue }
 
     $Parts = $Board.Split(':')
