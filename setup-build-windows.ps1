@@ -19,7 +19,8 @@ $SubHeadingColour = [ConsoleColor]::Blue
 $HeadingColour = [ConsoleColor]::Cyan
 
 # Directories and files.
-# (Use Join-Path as it handles path separators automatically e.g., out\arduino.cfg = out/arduino.cfg)
+# Use Join-Path as it handles path separators automatically,
+# e.g., "out\arduino.cfg" (Linux) or "out/arduino.cfg" (Windows).
 
 $ScriptName = Split-Path $PSCommandPath -Leaf
 
