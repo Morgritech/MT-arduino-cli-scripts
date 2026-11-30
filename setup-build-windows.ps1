@@ -100,6 +100,8 @@ function Install-Dependencies {
   Write-Host "...Installing arduino libraries..."
   Write-Host ""
 
+  if (-not (Test-Path $LibrariesFile)) { return }
+
   & $ArduinoCliExe lib update-index
 
   foreach ($Library in Get-Content $LibrariesFile) {

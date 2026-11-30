@@ -103,6 +103,8 @@ install_dependencies() {
   echo ...Installing arduino libraries...
   echo
 
+  [[ -e "$LIBRARIES_FILE" ]] || return
+
   "$ARDUINO_CLI_EXE" lib update-index
 
   for library in $(cat "$LIBRARIES_FILE") ; do
