@@ -143,21 +143,27 @@ function Show-Help {
   Write-Host "...Help..." -ForegroundColor $HeadingColour
   Write-Host ""
   Write-Host "Available commands are:" -ForegroundColor $SubHeadingColour
-  Write-Host "$CmdSetup  Install arduino-cli (adds to the Windows environment path) and project dependencies (Arduino cores and libraries)."
-  Write-Host "$CmdCli    Install arduino-cli. Add optional flag $ArgPath to add arduino-cli to the Windows environment path." 
-  Write-Host "$CmdDeps   Install project dependencies (Arduino cores and libraries)."
-  Write-Host "$CmdBuild  Compile the project. Add optional arduino-cli flags if desired (e.g., to upload the programme to the board)."
-  Write-Host "$CmdHelp   Show available commands."
+@"
+$CmdSetup  Install arduino-cli (adds to the Windows environment path) and project dependencies (Arduino cores and libraries).
+$CmdCli    Install arduino-cli. Add optional flag $ArgPath to add arduino-cli to the Windows environment path."
+$CmdDeps   Install project dependencies (Arduino cores and libraries).
+$CmdBuild  Compile the project. Add optional arduino-cli flags if desired (e.g., to upload the programme to the board).
+$CmdHelp   Show available commands.
+"@ | Write-Host
   Write-Host ""
   Write-Host "Usage:" -ForegroundColor $SubHeadingColour
-  Write-Host "$ScriptName <command>"
-  Write-Host "$ScriptName $CmdSetup"
-  Write-Host "$ScriptName $CmdCli [optional flag]"
-  Write-Host "$ScriptName $CmdBuild [optional arduino-cli compile flags]"
+@"
+$ScriptName <command>
+$ScriptName $CmdSetup
+$ScriptName $CmdCli [optional flag]
+$ScriptName $CmdBuild [optional arduino-cli compile flags]
+"@ | Write-Host
   Write-Host ""
   Write-Host "Examples:" -ForegroundColor $SubHeadingColour
-  Write-Host "$ScriptName $CmdCli $ArgPath"
-  Write-Host "$ScriptName $CmdBuild --port COM3 --upload"
+@"
+$ScriptName $CmdCli $ArgPath
+$ScriptName $CmdBuild --port COM3 --upload
+"@ | Write-Host
   Write-Host ""
 }
 
