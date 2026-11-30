@@ -60,6 +60,18 @@ function Install-ArduinoCli {
   winget install --accept-package-agreements -e ArduinoSA.CLI
   Write-Host ""
 
+  # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
+<#
+  $ArduinoCliDir = Get-ChildItem `
+    "$env:ProgramFiles" `
+    -Recurse `
+    -Filter "arduino-cli.exe" `
+    -ErrorAction SilentlyContinue |
+    Select-Object -First 1 -ExpandProperty FullName
+
+  $ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
+#>
+
   if ($AddToPath) {
     # Add arduino CLI directory to Windows environment path (current session) so it can be executed directly.
     Write-Host "...Adding Arduino CLI to the Windows environment path..."

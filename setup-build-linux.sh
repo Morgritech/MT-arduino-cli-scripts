@@ -65,6 +65,10 @@ install_arduino_cli() {
   popd > /dev/null # Restore the working directory + suppress the output of popd.
   echo
 
+  # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
+#  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
+#  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
+
   if [[ $add_to_path == true ]] ; then
     # Add arduino CLI directory to Linux environment path (current session) so it can be executed directly.
     echo ...Adding arduino-cli to the Linux environment path...
