@@ -7,6 +7,7 @@ $Principal = [Security.Principal.WindowsPrincipal]::new($Identity)
 if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
 {
   Write-Error "Please run as administrator."
+  Write-Host ""
   exit 1
 }
 #>
@@ -45,9 +46,7 @@ $BuildDir = "build" # ./build
 # Command-line parameters.
 
 $CmdSetup = "-setup"
-$CmdCli   = "-cli"
 $ArgPath  = "--path"
-$CmdDeps  = "-deps"
 $CmdBuild = "-build"
 $CmdHelp  = "-help"
 
@@ -63,13 +62,19 @@ function Install-ArduinoCli {
   Write-Host ""
 
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
-<#
+#<#
   $ArduinoCliDir = Get-ChildItem `
     "$env:ProgramFiles" `
     -Recurse `
     -Filter "arduino-cli.exe" `
     -ErrorAction SilentlyContinue |
     Select-Object -First 1 -ExpandProperty FullName
+
+  if (-not $ArduinoCliDir) {
+    Write-Host "Error: arduino-cli.exe not found." -ForegroundColor $ErrorColour
+    Write-Host ""
+    exit 1
+  }
 
   $ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
 #>
@@ -96,7 +101,6 @@ function Install-Dependencies {
   & $ArduinoCliExe core update-index
 
   # Read one line at a time.
-  #
   # Split text separated by colon (:).
   foreach ($Board in Get-Content $BoardsFile) {
     # Ignore blank lines.
@@ -114,7 +118,7 @@ function Install-Dependencies {
   Write-Host "...Installing arduino libraries..."
   Write-Host ""
 
-  if (-not (Test-Path $LibrariesFile)) { return }
+  if (-not (Test-Path $LibrariesFile -PathType Leaf)) { return }
 
   & $ArduinoCliExe lib update-index
 
@@ -128,7 +132,9 @@ function Install-Dependencies {
 }
 
 function Start-Setup {
-  Install-ArduinoCli -AddToPath:$true
+  param([switch]$AddToPath)
+
+  Install-ArduinoCli -AddToPath:$AddToPath
   Install-Dependencies
 }
 
@@ -158,9 +164,7 @@ function Show-Help {
   Write-Host ""
   Write-Host "Available commands are:" -ForegroundColor $SubHeadingColour
 @"
-$CmdSetup  Install arduino-cli (adds to the Windows environment path) and project dependencies (Arduino cores and libraries).
-$CmdCli    Install arduino-cli. Add optional flag $ArgPath to add arduino-cli to the Windows environment path."
-$CmdDeps   Install project dependencies (Arduino cores and libraries).
+$CmdSetup  Install arduino-cli (Add optional flag $ArgPath to add it to the Windows environment path) and project dependencies (Arduino cores and libraries).
 $CmdBuild  Compile the project. Add optional arduino-cli flags if desired (e.g., to upload the programme to the board).
 $CmdHelp   Show available commands.
 "@ | Write-Host
@@ -184,15 +188,14 @@ $ScriptName $CmdBuild --port COM3 --upload
 # Script.
 
 switch ($args[0]) {
-  $CmdSetup { Start-Setup }
-  $CmdCli   { Install-ArduinoCli -AddToPath ($args.Count -gt 1 -and $args[1] -eq $ArgPath) }
-  $CmdDeps  { Install-Dependencies }
+  $CmdSetup { Start-Setup -AddToPath ($args.Count -gt 1 -and $args[1] -eq $ArgPath) }
   $CmdBuild { Start-Build -BuildArgs $args[1..($args.Count - 1)] }
   $CmdHelp  { Show-Help }
   default   {
     Write-Host "Error: Invalid command." -ForegroundColor $ErrorColour
     Write-Host ""
     Show-Help
+    exit 1
   }
 }
 

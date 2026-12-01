@@ -8,6 +8,7 @@ echo
 # Check sudo.
 #if [[ "$EUID" -ne 0 ]]; then
 #  echo "Please run as root." >&2
+#  echo
 #  exit 1
 #fi
 
@@ -44,9 +45,7 @@ BUILD_DIR="build" # ./build
 # Command-line parameters.
 
 CMD_SETUP="-setup"
-CMD_CLI="-cli"
 ARG_PATH="--path"
-CMD_DEPS="-deps"
 CMD_BUILD="-build"
 CMD_HELP="-help"
 
@@ -67,6 +66,13 @@ install_arduino_cli() {
 
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
 #  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
+
+#  if [[ -z $ARDUINO_CLI_DIR ]]; then 
+#    echo -e "${ERROR_COLOUR}Error: arduino-cli not found.${RESET_COLOUR}"
+#    echo
+#    exit 1
+#  fi
+  
 #  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
 
   if [[ $add_to_path == true ]]; then
@@ -107,7 +113,7 @@ install_dependencies() {
   echo ...Installing arduino libraries...
   echo
 
-  [[ -e "$LIBRARIES_FILE" ]] || return
+  [[ -f "$LIBRARIES_FILE" ]] || return
 
   "$ARDUINO_CLI_EXE" lib update-index
 
@@ -118,9 +124,10 @@ install_dependencies() {
   echo
 }
 
-start_setup()
-{
-  install_arduino_cli true
+start_setup() {
+  local add_to_path=$1
+
+  install_arduino_cli $add_to_path
   install_dependencies
 }
 
@@ -148,9 +155,7 @@ show_help() {
   "${HEADING_COLOUR}...Help...${RESET_COLOUR}
 
   ${SUB_HEADING_COLOUR}Available commands are:${RESET_COLOUR}
-  $CMD_SETUP  Install arduino-cli (adds to the Linux environment path) and project dependencies (Arduino cores and libraries).
-  $CMD_CLI    Install arduino-cli. Optional flag $ARG_PATH to add arduino-cli to the Linux environment path. 
-  $CMD_DEPS   Install project dependencies (Arduino cores and libraries).
+  $CMD_SETUP  Install arduino-cli (Add optional flag $ARG_PATH to add it to the Linux environment path) and project dependencies (Arduino cores and libraries).
   $CMD_BUILD  Compile the project. Add optional arduino-cli flags if desired (e.g., to upload the programme to the board).
   $CMD_HELP   Show available commands.
 
@@ -171,19 +176,11 @@ show_help() {
 case "$1" in
 
 "$CMD_SETUP")
-  start_setup
-  ;;
-
-"$CMD_CLI")
   if [[ $2 == $ARG_PATH ]]; then
-    install_arduino_cli true
+    start_setup true
   else
-    install_arduino_cli false
+    start_setup false
   fi
-  ;;
-
-"$CMD_DEPS")
-  install_dependencies
   ;;
 
 "$CMD_BUILD")
@@ -198,6 +195,7 @@ case "$1" in
   echo -e "${ERROR_COLOUR}Error: Invalid command.${RESET_COLOUR}"
   echo
   show_help
+  exit 1
   ;;
 
 esac
