@@ -6,8 +6,8 @@ set -e
 echo
 
 # Check sudo.
-#if [ "$EUID" -ne 0 ]
-#  then echo "Please run as root."
+#if [[ "$EUID" -ne 0 ]]; then
+#  echo "Please run as root." >&2
 #  exit 1
 #fi
 
@@ -69,7 +69,7 @@ install_arduino_cli() {
 #  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
 #  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
 
-  if [[ $add_to_path == true ]] ; then
+  if [[ $add_to_path == true ]]; then
     # Add arduino CLI directory to Linux environment path (current session) so it can be executed directly.
     echo ...Adding arduino-cli to the Linux environment path...
     echo
