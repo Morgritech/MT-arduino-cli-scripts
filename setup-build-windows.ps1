@@ -1,13 +1,15 @@
 Write-Host ""
 
 # Check admin privileges.
-#$Identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-#$Principal = [Security.Principal.WindowsPrincipal]::new($Identity)
-#if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
-#{
-#  Write-Host "Please run as administrator."
-#  exit 1
-#}
+<#
+$Identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+$Principal = [Security.Principal.WindowsPrincipal]::new($Identity)
+if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
+{
+  Write-Host "Please run as administrator."
+  exit 1
+}
+#>
 
 # Colours.
 
