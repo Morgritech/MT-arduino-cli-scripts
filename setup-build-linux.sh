@@ -92,7 +92,7 @@ install_dependencies() {
 
   # Read one line at a time.
   # Ignore blank lines (cat does this by default).
-  for board in $(cat "$BOARDS_FILE") ; do
+  for board in $(cat "$BOARDS_FILE"); do
     # Split text which are separated by colon (:) into 1st (first), 2nd (second) and 3rd (third) argument.
     # Carriage return '\r' must also be removed in-case file was created in Windows.
     IFS=':' read -r first second third <<< "${board%$'\r'}"
@@ -111,7 +111,7 @@ install_dependencies() {
 
   "$ARDUINO_CLI_EXE" lib update-index
 
-  for library in $(cat "$LIBRARIES_FILE") ; do
+  for library in $(cat "$LIBRARIES_FILE"); do
     "$ARDUINO_CLI_EXE" lib install "${library%$'\r'}"
   done
   
@@ -132,12 +132,12 @@ start_build() {
 
   # Build for multiple boards.
   # Read one line at a time (No spaces or tabs as delimiters).
-  for board in $(cat "$BOARDS_FILE") ; do
-      # Replace ":" with "-" to create the build sub-folder with the board name.
-      build_subdir="${board//:/-}"
-      # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
-      # Carriage return '\r' must be removed in-case file was created in Windows.
-      "$ARDUINO_CLI_EXE" compile -b "${board%$'\r'}" "$SKETCH_DIR" --clean --build-path "$BUILD_DIR/$build_subdir" "${build_args[@]}" # "${build_args[@]}" equivalent to "$@"
+  for board in $(cat "$BOARDS_FILE"); do
+    # Replace ":" with "-" to create the build sub-folder with the board name.
+    build_subdir="${board//:/-}"
+    # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
+    # Carriage return '\r' must be removed in-case file was created in Windows.
+    "$ARDUINO_CLI_EXE" compile -b "${board%$'\r'}" "$SKETCH_DIR" --clean --build-path "$BUILD_DIR/$build_subdir" "${build_args[@]}" # "${build_args[@]}" equivalent to "$@"
   done
 
   echo
