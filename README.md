@@ -99,33 +99,19 @@ external\mt-arduino-cli-scripts\setup-build-windows.ps1 -help
 
 Setup the project:
 
-This installs arduino-cli and adds it to Windows environment path (current session), and installs arduino cores and libraries. Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (%ProgramFiles%\Arduino CLI).
+This installs arduino-cli, and, arduino cores and libraries.
 
 ``` shell
 external\mt-arduino-cli-scripts\setup-build-windows.ps1 -setup
 ```
 
-See the following sections to alternatively perform setup steps individually.
-
-Install arduino-cli:
+To optionally add arduino-cli to Windows environment path (current session) during the setup, use the following:
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.ps1 -cli
+external\mt-arduino-cli-scripts\setup-build-windows.ps1 -setup --path
 ```
 
-OR
-
-Install arduino-cli and add it to the Windows environment path (current session):
-
-``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.ps1 -cli --path
-```
-
-Install arduino cores and libraries:
-
-``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.ps1 -deps
-```
+Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (%ProgramFiles%\Arduino CLI).
 
 **Build and optionally upload the project.**
 
@@ -165,33 +151,19 @@ external/mt-arduino-cli-scripts/setup-build-linux.sh -help
 
 Setup the project:
 
-This installs arduino-cli and adds it to Linux environment path (current session), and installs arduino cores and libraries. Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (~/bin).
+This installs arduino-cli, and, arduino cores and libraries.
 
 ``` shell
 source external/mt-arduino-cli-scripts/setup-build-linux.sh -setup
 ```
 
-See the following sections to alternatively perform setup steps individually.
-
-Install arduino-cli:
+To optionally add arduino-cli to Linux environment path (current session) during the setup, use the following:
 
 ``` shell
-external/mt-arduino-cli-scripts/setup-build-linux.sh -cli
+source external/mt-arduino-cli-scripts/setup-build-linux.sh -setup --path
 ```
 
-OR
-
-Install arduino-cli and add it to the Linux environment path:
-
-``` shell
-source external/mt-arduino-cli-scripts/setup-build-linux.sh -cli --path
-```
-
-Install arduino cores and libraries:
-
-``` shell
-external/mt-arduino-cli-scripts/setup-build-linux.sh -deps
-```
+Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (~/bin).
 
 **Build and optionally upload the project.**
 
