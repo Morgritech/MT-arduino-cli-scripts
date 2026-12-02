@@ -87,7 +87,7 @@ The following sections will assume that the submodule was created exactly as des
 
 ### Windows
 
-Open a Command Prompt (CMD) terminal, navigate to the project directory, and run the commands in the following sections.
+Open a PowerShell terminal, navigate to the project directory, and run the commands in the following sections.
 
 **Setup a Windows device ready to build the project.**
 
