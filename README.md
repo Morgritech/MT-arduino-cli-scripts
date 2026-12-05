@@ -134,7 +134,7 @@ external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build
 Build and upload:
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build --port <serial port> --upload
+external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build --port <serial-port> --upload
 ```
 
 e.g.;
@@ -188,7 +188,7 @@ external/mt-arduino-cli-scripts/setup-build-linux.sh -build
 Build and upload:
 
 ``` shell
-external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port <serial port> --upload
+external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port <serial-port> --upload
 ```
 
 e.g.;
