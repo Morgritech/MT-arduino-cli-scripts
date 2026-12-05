@@ -13,7 +13,7 @@ The following files must also be present in your projects root directory:
 
 These files are used by setup/build scripts to automatically install the required libraries defined in `arduino-libs.txt`, and build/compile/upload the project for all required boards defined in `arduino-boards.txt`. The required Arduino cores are extracted from the defined boards and installed. Binaries from the build process when running the scripts will be created in a folder called `build`.
 
-Example content for arduino-boards.txt is shown below:
+The required content for arduino-boards.txt is the FQBN (Fully Qualified Board Name) of each board. An example is shown below:
 
 ``` text
 arduino:avr:uno
@@ -121,6 +121,8 @@ Build only:
 external\mt-arduino-cli-scripts\setup-build-windows.cmd -build
 ```
 
+The build files for all boards defined in arduino-boards.txt are created in the build folder.
+
 Build and upload:
 
 ``` shell
@@ -128,6 +130,9 @@ external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port COM3 --upl
 ```
 
 Replace COM3 in the command with the desired serial port.
+
+> [!NOTE]
+> Only the first board defined in arduino-boards.txt is built and uploaded, and this must be the board connected at the serial port, or the operation may fail.
 
 ### Linux
 
@@ -173,6 +178,8 @@ Build only:
 external/mt-arduino-cli-scripts/setup-build-linux.sh -build
 ```
 
+The build files for all boards defined in arduino-boards.txt are created in the build folder.
+
 Build and upload:
 
 ``` shell
@@ -180,6 +187,9 @@ external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port /dev/ttyACM0 
 ```
 
 Replace /dev/ttyACM0 in the command with the desired serial port.
+
+> [!NOTE]
+> Only the first board defined in arduino-boards.txt is built and uploaded, and this must be the board connected at the serial port, or the operation may fail.
 
 ### Running arduino-cli directly (Windows or Linux)
 
