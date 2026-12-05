@@ -160,6 +160,9 @@ function Start-Build {
     $BuildPath = Join-Path $BuildDir $BuildSubdir
     # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
     & $ArduinoCliExe compile -b $Board $SketchDir --clean --build-path $BuildPath $BuildArgs
+
+    # If upload is required, only build and upload for the first defined board.
+    if ($BuildArgs -contains '--upload') { break }
   }
 
   Write-Host ""

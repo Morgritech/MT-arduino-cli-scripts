@@ -151,6 +151,16 @@ start_build() {
     # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
     # Carriage return '\r' must be removed in-case file was created in Windows.
     "$ARDUINO_CLI_EXE" compile -b "${board%$'\r'}" "$SKETCH_DIR" --clean --build-path "$BUILD_DIR/$build_subdir" "${build_args[@]}" # "${build_args[@]}" equivalent to "$@"
+
+    # If upload is required, only build and upload for the first defined board.
+    upload=false
+    for arg in "${build_args[@]}"; do
+      [[ "$arg" == "--upload" ]] && upload=true && break
+    done
+
+    if [[ $upload == true ]]; then
+      break
+    fi
   done
 
   echo
