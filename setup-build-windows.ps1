@@ -34,8 +34,8 @@ $HeadingColour = [ConsoleColor]::Cyan
 $ScriptName = Split-Path $PSCommandPath -Leaf
 
 # Arduino CLI.
-$ArduinoCliDir = Join-Path $env:ProgramFiles "Arduino CLI" # C:\Program Files\Arduino CLI
-$ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
+$script:ArduinoCliDir = Join-Path $env:ProgramFiles "Arduino CLI" # C:\Program Files\Arduino CLI
+$script:ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
 
 # File listing the arduino boards (in the form of FQBN). Cores will be extracted from the FQBN.
 $BoardsFile = "arduino-boards.txt"
@@ -68,8 +68,8 @@ function Install-ArduinoCli {
   Write-Host ""
 
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
-#<#
-  $ArduinoCliDir = Get-ChildItem `
+<#
+  $script:ArduinoCliDir = Get-ChildItem `
     "$env:ProgramFiles" `
     -Recurse `
     -Filter "arduino-cli.exe" `
@@ -82,7 +82,7 @@ function Install-ArduinoCli {
     exit 1
   }
 
-  $ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
+  $script:ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
 #>
 
   if ($AddToPath) {
