@@ -12,6 +12,12 @@ echo
 #  exit 1
 #fi
 
+# Check the script is being run from the project root directory (contains the src folder).
+if [ ! -d "src" ]; then
+  echo "This script must be run from the project root directory." >&2
+  exit 1
+fi
+
 # Colours.
 
 ERROR_COLOUR='\033[0;31m' # Red.
@@ -161,12 +167,13 @@ show_help() {
 
   ${SUB_HEADING_COLOUR}Usage:${RESET_COLOUR}
   $SCRIPT_NAME <command>
-  $SCRIPT_NAME $CMD_SETUP
-  $SCRIPT_NAME $CMD_CLI [optional flag]
+  $SCRIPT_NAME $CMD_SETUP [optional flag: $ARG_PATH]
   $SCRIPT_NAME $CMD_BUILD [optional arduino-cli compile flags]
+  $CMD_HELP
 
   ${SUB_HEADING_COLOUR}Examples:${RESET_COLOUR}
-  $SCRIPT_NAME $CMD_CLI $ARG_PATH
+  $SCRIPT_NAME $CMD_SETUP
+  $SCRIPT_NAME $CMD_SETUP $ARG_PATH
   $SCRIPT_NAME $CMD_BUILD --port /dev/ttyACM0 --upload
   "
 }

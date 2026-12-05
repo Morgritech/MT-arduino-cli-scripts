@@ -12,6 +12,12 @@ if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 #>
 
+# Check the script is being run from the project root directory (contains the src folder).
+if (-not (Test-Path "src")) {
+  Write-Error "This script must be run from the project root directory."
+  exit 1
+}
+
 # Colours.
 
 $ErrorColour = [ConsoleColor]::Red
@@ -172,14 +178,15 @@ $CmdHelp   Show available commands.
   Write-Host "Usage:" -ForegroundColor $SubHeadingColour
 @"
 $ScriptName <command>
-$ScriptName $CmdSetup
-$ScriptName $CmdCli [optional flag]
+$ScriptName $CmdSetup [optional flag: $ArgPath]
 $ScriptName $CmdBuild [optional arduino-cli compile flags]
+$CmdHelp
 "@ | Write-Host
   Write-Host ""
   Write-Host "Examples:" -ForegroundColor $SubHeadingColour
 @"
-$ScriptName $CmdCli $ArgPath
+$ScriptName $CmdSetup
+$ScriptName $CmdSetup $ArgPath
 $ScriptName $CmdBuild --port COM3 --upload
 "@ | Write-Host
   Write-Host ""
