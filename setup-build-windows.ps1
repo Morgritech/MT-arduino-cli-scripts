@@ -119,12 +119,12 @@ function Install-Dependencies {
     }
   }
 
+  if (-not (Test-Path $LibrariesFile -PathType Leaf)) { return }
+
   Write-Host ""
 
   Write-Host "...Installing arduino libraries..."
   Write-Host ""
-
-  if (-not (Test-Path $LibrariesFile -PathType Leaf)) { return }
 
   & $ArduinoCliExe lib update-index
 

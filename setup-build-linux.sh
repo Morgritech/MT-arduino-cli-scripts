@@ -116,10 +116,10 @@ install_dependencies() {
   
   echo
 
+  [[ -f "$LIBRARIES_FILE" ]] || return
+
   echo ...Installing arduino libraries...
   echo
-
-  [[ -f "$LIBRARIES_FILE" ]] || return
 
   "$ARDUINO_CLI_EXE" lib update-index
 
