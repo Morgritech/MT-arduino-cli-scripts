@@ -52,7 +52,7 @@ Project
 ├─ external
 │   └─ mt-arduino-cli-scripts
 |       |─ setup-build-linux.sh
-│       └─ setup-build-windows.cmd
+│       └─ setup-build-windows.ps1
 ├─ src
 │   ├─ some_other_file.cpp
 │   ├─ some_other_file.h
@@ -128,19 +128,19 @@ external\mt-arduino-cli-scripts\setup-build-windows.ps1 -setup --path
 Build only:
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.cmd -build
+external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build
 ```
 
 Build and upload:
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port <serial port> --upload
+external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build --port <serial port> --upload
 ```
 
 e.g.;
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port COM3 --upload
+external\mt-arduino-cli-scripts\setup-build-windows.ps1 -build --port COM3 --upload
 ```
 
 ### Linux
