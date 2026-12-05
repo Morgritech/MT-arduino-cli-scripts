@@ -33,7 +33,7 @@ MT-arduino-momentary-button@3.0.2
 MT-arduino-stepper-driver@3.1.2
 ```
 
-To prevent Git from tracking the build folder, you may include the following in your .gitignore:
+To prevent Git from tracking the `build` folder created when building the project, you may include the following in your .gitignore:
 
 ``` text
 build
@@ -48,17 +48,17 @@ git submodule add https://github.com/Morgritech/MT-arduino-cli-scripts external/
 The resulting project folder structure should look like this:
 
 ``` text
-Project  
-├─ external  
-│   └─ mt-arduino-cli-scripts 
-|       |─ setup-build-linux.sh  
-│       └─ setup-build-windows.cmd  
-├─ src  
-│   ├─ some_other_file.cpp  
-│   ├─ some_other_file.h  
-│   └─ src.ino  
-├─ arduino-boards.txt  
-├─ arduino-libs.txt  
+Project
+├─ external
+│   └─ mt-arduino-cli-scripts
+|       |─ setup-build-linux.sh
+│       └─ setup-build-windows.cmd
+├─ src
+│   ├─ some_other_file.cpp
+│   ├─ some_other_file.h
+│   └─ src.ino
+├─ arduino-boards.txt
+├─ arduino-libs.txt
 ```
 
 If you've cloned a project containing the scripts as a submodule, the files must be brought in by running the following command:
@@ -74,7 +74,7 @@ cd external/mt-arduino-cli-scripts
 git pull
 cd ../..
 git add external/mt-arduino-cli-scripts
-git commit -m "Update submodule to new commit."
+git commit -m "Update mt-arduino-cli-scripts submodule to new commit."
 ```
 
 Anyone who performs a `git pull` on the project after the submodule has been updated as described above must run the following command:
