@@ -6,12 +6,11 @@ Setup and build scripts leveraging Arduino CLI for compiling and uploading C++ c
 
 Your Arduino C++ source code must be contained in a folder in your projects root directory called `src`, which should contain the main Arduino sketch file `src.ino`.
 
-The following files must also be present in your projects root directory:
+The following file is also mandatory and must also be present in your projects root directory:
 
 - arduino-boards.txt
-- arduino-libs.txt
 
-These files are used by setup/build scripts to automatically install the required libraries defined in `arduino-libs.txt`, and build/compile/upload the project for all required boards defined in `arduino-boards.txt`. The required Arduino cores are extracted from the defined boards and installed. Binaries from the build process when running the scripts will be created in a folder called `build`.
+This file is used by setup/build scripts to build/compile/upload the project for the defined boards. The required Arduino cores are extracted from the defined boards and installed.
 
 The required content for arduino-boards.txt is the FQBN (Fully Qualified Board Name) of each board. An example is shown below:
 
@@ -19,6 +18,12 @@ The required content for arduino-boards.txt is the FQBN (Fully Qualified Board N
 arduino:avr:uno
 arduino:renesas_uno:minima
 ```
+
+The following file is optional and if present, must also be in your projects root directory:
+
+- arduino-libs.txt
+
+This file is used by setup/build scripts to automatically install the defined libraries.
 
 Example content for arduino-libs.txt is shown below:
 
@@ -83,7 +88,14 @@ git submodule update --recursive
 The following sections will assume that the submodule was created exactly as described above, however, you may replace `external/mt-arduino-cli-scripts` in the above and following commands with your desired directory. The commands described in the following sections must be executed in the projects root directory to allow directory paths to resolve correctly.
 
 > [!NOTE]
-> Running the setup/build scripts will install arduino-cli and other dependencies (Arduino cores and libraries) on your device.
+> Running the scripts to setup your device will install arduino-cli and other dependencies (Arduino cores and libraries) on the device.
+
+Adding arduino-cli to the environment path during setup allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (i.e, typically `%ProgramFiles%\Arduino CLI` on Windows or `~/bin` on Linux).
+
+When running the scripts to build the project, binaries from the build process will be created in a folder called `build`.
+
+> [!NOTE]
+> When running the script to build AND upload the project, only the first board defined in arduino-boards.txt is built and uploaded, and this must be the board connected at the serial port, or the operation may fail.
 
 ### Windows
 
@@ -111,8 +123,6 @@ To optionally add arduino-cli to Windows environment path (current session) duri
 external\mt-arduino-cli-scripts\setup-build-windows.ps1 -setup --path
 ```
 
-Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (%ProgramFiles%\Arduino CLI).
-
 **Build and optionally upload the project.**
 
 Build only:
@@ -121,8 +131,6 @@ Build only:
 external\mt-arduino-cli-scripts\setup-build-windows.cmd -build
 ```
 
-The build files for all boards defined in arduino-boards.txt are created in the build folder.
-
 Build and upload:
 
 ``` shell
@@ -130,9 +138,6 @@ external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port COM3 --upl
 ```
 
 Replace COM3 in the command with the desired serial port.
-
-> [!NOTE]
-> Only the first board defined in arduino-boards.txt is built and uploaded, and this must be the board connected at the serial port, or the operation may fail.
 
 ### Linux
 
@@ -168,8 +173,6 @@ To optionally add arduino-cli to Linux environment path (current session) during
 source external/mt-arduino-cli-scripts/setup-build-linux.sh -setup --path
 ```
 
-Adding to path allows you to run `arduino-cli` commands (if desired) directly without specifying the full path to the arduino-cli executable (~/bin).
-
 **Build and optionally upload the project.**
 
 Build only:
@@ -178,8 +181,6 @@ Build only:
 external/mt-arduino-cli-scripts/setup-build-linux.sh -build
 ```
 
-The build files for all boards defined in arduino-boards.txt are created in the build folder.
-
 Build and upload:
 
 ``` shell
@@ -187,9 +188,6 @@ external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port /dev/ttyACM0 
 ```
 
 Replace /dev/ttyACM0 in the command with the desired serial port.
-
-> [!NOTE]
-> Only the first board defined in arduino-boards.txt is built and uploaded, and this must be the board connected at the serial port, or the operation may fail.
 
 ### Running arduino-cli directly (Windows or Linux)
 
