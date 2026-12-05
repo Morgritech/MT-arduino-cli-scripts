@@ -134,10 +134,14 @@ external\mt-arduino-cli-scripts\setup-build-windows.cmd -build
 Build and upload:
 
 ``` shell
-external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port COM3 --upload
+external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port <serial port> --upload
 ```
 
-Replace COM3 in the command with the desired serial port.
+e.g.;
+
+``` shell
+external\mt-arduino-cli-scripts\setup-build-windows.cmd -build --port COM3 --upload
+```
 
 ### Linux
 
@@ -148,10 +152,10 @@ Open a terminal, navigate to the project directory, and run the commands in the 
 In order for Arduino tools to access the ports (e.g., to upload the programme to a board), your username/log-in name must be added to the dialout group:
 
 ``` shell
-sudo usermod -a -G dialout username
+sudo usermod -a -G dialout <username>
 ```
 
-Replace "username" with your actual username/log-in name. You will need to log-out and back in again for changes to take effect.
+Replace `<username>` with your actual username/log-in name. You will need to log-out and back in again for changes to take effect.
 
 Print help/usage instructions:
 
@@ -184,10 +188,14 @@ external/mt-arduino-cli-scripts/setup-build-linux.sh -build
 Build and upload:
 
 ``` shell
-external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port /dev/ttyACM0 --upload
+external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port <serial port> --upload
 ```
 
-Replace /dev/ttyACM0 in the command with the desired serial port.
+e.g.;
+
+``` shell
+external/mt-arduino-cli-scripts/setup-build-linux.sh -build --port /dev/ttyACM0 --upload
+```
 
 ### Running arduino-cli directly (Windows or Linux)
 
