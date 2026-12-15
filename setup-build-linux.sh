@@ -33,7 +33,7 @@ RESET_COLOUR='\033[0m'
 SCRIPT_NAME=$(basename "$0")
 
 # Arduino CLI.
-ARDUINO_CLI_DIR="$HOME/bin" # home/<username>/bin OR ~/bin
+ARDUINO_CLI_DIR="$HOME/bin" # /home/<username>/bin OR ~/bin
 ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
 
 # File listing the arduino boards (in the form of FQBN). Cores will be extracted from the FQBN.
