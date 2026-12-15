@@ -57,6 +57,19 @@ CMD_HELP="-help"
 
 # Functions.
 
+update_arduino_cli_exe() {
+  # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
+#  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
+
+#  if [[ -z $ARDUINO_CLI_DIR ]]; then 
+#    echo -e "${ERROR_COLOUR}Error: arduino-cli not found.${RESET_COLOUR}"
+#    echo
+#    exit 1
+#  fi
+  
+#  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
+}
+
 install_arduino_cli() {
   local add_to_path=$1
   
@@ -70,16 +83,7 @@ install_arduino_cli() {
   popd > /dev/null # Restore the working directory + suppress the output of popd.
   echo
 
-  # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
-#  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
-
-#  if [[ -z $ARDUINO_CLI_DIR ]]; then 
-#    echo -e "${ERROR_COLOUR}Error: arduino-cli not found.${RESET_COLOUR}"
-#    echo
-#    exit 1
-#  fi
-  
-#  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
+  update_arduino_cli_exe
 
   if [[ $add_to_path == true ]]; then
     # Add arduino CLI directory to Linux environment path (current session) so it can be executed directly.
@@ -94,6 +98,9 @@ install_arduino_cli() {
 }
 
 install_dependencies() {
+
+  update_arduino_cli_exe
+
   echo -e "${HEADING_COLOUR}...Installing and setting up project dependencies...${RESET_COLOUR}"
   echo
 
@@ -139,6 +146,8 @@ start_setup() {
 
 start_build() {
   local build_args=("$@") # Here for readability (Redundant as "$@" can be used directly in the function).
+
+  update_arduino_cli_exe
 
   echo -e "${HEADING_COLOUR}...Compiling the project...${RESET_COLOUR}"
   echo

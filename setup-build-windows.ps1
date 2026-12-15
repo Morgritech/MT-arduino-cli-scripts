@@ -58,15 +58,7 @@ $CmdHelp  = "-help"
 
 # Functions.
 
-function Install-ArduinoCli {
-  param([switch]$AddToPath)
-
-  Write-Host "...Installing Arduino CLI..." -ForegroundColor $HeadingColour
-  Write-Host ""
-  
-  winget install --accept-package-agreements -e ArduinoSA.CLI
-  Write-Host ""
-
+function Update-ArduinoCliExe {
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
 <#
   $script:ArduinoCliDir = Get-ChildItem `
@@ -84,6 +76,18 @@ function Install-ArduinoCli {
 
   $script:ArduinoCliExe = Join-Path $ArduinoCliDir "arduino-cli.exe"
 #>
+}
+
+function Install-ArduinoCli {
+  param([switch]$AddToPath)
+
+  Write-Host "...Installing Arduino CLI..." -ForegroundColor $HeadingColour
+  Write-Host ""
+  
+  winget install --accept-package-agreements -e ArduinoSA.CLI
+  Write-Host ""
+
+  Update-ArduinoCliExe
 
   if ($AddToPath) {
     # Add arduino CLI directory to Windows environment path (current session) so it can be executed directly.
@@ -98,6 +102,9 @@ function Install-ArduinoCli {
 }
 
 function Install-Dependencies {
+
+  Update-ArduinoCliExe
+
   Write-Host "...Installing and setting up project dependencies..." -ForegroundColor $HeadingColour
   Write-Host ""
 
@@ -146,6 +153,8 @@ function Start-Setup {
 
 function Start-Build {
   param([string[]]$BuildArgs)
+
+  Update-ArduinoCliExe
 
   Write-Host "...Compiling the project..." -ForegroundColor $HeadingColour
   Write-Host ""
