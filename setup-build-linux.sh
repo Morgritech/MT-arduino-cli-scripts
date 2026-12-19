@@ -60,7 +60,7 @@ CMD_HELP="-help"
 
 update_arduino_cli_exe() {
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
-#  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
+#  ARDUINO_CLI_DIR="$(dirname "$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)")"
 
 #  if [[ -z "$ARDUINO_CLI_DIR" ]]; then 
 #    echo -e "${ERROR_COLOUR}Error: arduino-cli not found.${RESET_COLOUR}"
@@ -77,7 +77,7 @@ install_arduino_cli() {
   echo -e "${HEADING_COLOUR}...Installing Arduino CLI...${RESET_COLOUR}"
   echo
 
-  pushd $PWD > /dev/null # Save current working directory + suppress the output of pushd.
+  pushd "$PWD" > /dev/null # Save current working directory + suppress the output of pushd.
   cd "$HOME" # Ensure we are in the "home/<username>" directory.
   sudo apt-get --no-install-recommends install -y curl
   curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
@@ -91,7 +91,7 @@ install_arduino_cli() {
     echo ...Adding arduino-cli to the Linux environment path...
     echo
 
-    PATH=$PATH:$ARDUINO_CLI_DIR # $PATH already exported by default.
+    PATH="$PATH:$ARDUINO_CLI_DIR" # $PATH already exported by default.
   fi
 
   "$ARDUINO_CLI_EXE" version
@@ -141,7 +141,7 @@ install_dependencies() {
 start_setup() {
   local add_to_path="${1:-false}"
 
-  install_arduino_cli $add_to_path
+  install_arduino_cli "$add_to_path"
   install_dependencies
 }
 
@@ -201,25 +201,21 @@ show_help() {
 # Script.
 
 case "$1" in
-
-"$CMD_SETUP")
-  if [[ "$2" == "$ARG_PATH" ]]; then
-    start_setup true
-  else
-    start_setup false
-  fi
-  ;;
-
-"$CMD_BUILD") start_build "${@:2}" ;;
-"$CMD_HELP") show_help;;
-
-*)
-  echo -e "${ERROR_COLOUR}Error: Invalid command.${RESET_COLOUR}"
-  echo
-  show_help
-  exit 1
-  ;;
-
+  "$CMD_SETUP")
+    if [[ "$2" == "$ARG_PATH" ]]; then
+      start_setup "true"
+    else
+      start_setup "false"
+    fi
+    ;;
+  "$CMD_BUILD") start_build "${@:2}" ;;
+  "$CMD_HELP") show_help;;
+  *)
+    echo -e "${ERROR_COLOUR}Error: Invalid command.${RESET_COLOUR}"
+    echo
+    show_help
+    exit 1
+    ;;
 esac
 
 echo -e "${HEADING_COLOUR}...End...${RESET_COLOUR}"

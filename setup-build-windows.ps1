@@ -210,8 +210,8 @@ $ScriptName $CmdBuild --port COM3 --upload
 switch ($args[0]) {
   $CmdSetup { Start-Setup -AddToPath ($args.Count -gt 1 -and $args[1] -eq $ArgPath) }
   $CmdBuild { Start-Build -BuildArgs $args[1..($args.Count - 1)] }
-  $CmdHelp  { Show-Help }
-  default   {
+  $CmdHelp { Show-Help }
+  default {
     Write-Host "Error: Invalid command." -ForegroundColor $ErrorColour
     Write-Host ""
     Show-Help
