@@ -210,13 +210,8 @@ case "$1" in
   fi
   ;;
 
-"$CMD_BUILD")
-  start_build "${@:2}"
-  ;;
-
-"$CMD_HELP")
-  show_help
-  ;;
+"$CMD_BUILD") start_build "${@:2}" ;;
+"$CMD_HELP") show_help;;
 
 *)
   echo -e "${ERROR_COLOUR}Error: Invalid command.${RESET_COLOUR}"
