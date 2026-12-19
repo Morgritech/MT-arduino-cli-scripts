@@ -15,6 +15,7 @@ if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 # Check the script is being run from the project root directory (contains the src folder).
 if (-not (Test-Path "src")) {
   Write-Error "This script must be run from the project root directory."
+  Write-Host ""
   exit 1
 }
 

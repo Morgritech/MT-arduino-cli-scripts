@@ -13,8 +13,9 @@ echo
 #fi
 
 # Check the script is being run from the project root directory (contains the src folder).
-if [ ! -d "src" ]; then
+if [[ ! -d "src" ]]; then
   echo "This script must be run from the project root directory." >&2
+  echo
   exit 1
 fi
 
@@ -61,7 +62,7 @@ update_arduino_cli_exe() {
   # Dynamically obtain the arduino-cli path. Uncomment (and adjust search path) if needed (e.g., if the install location changes frequently).
 #  ARDUINO_CLI_DIR=$(find "$HOME" -type f -name "arduino-cli" 2>/dev/null | head -n 1)
 
-#  if [[ -z $ARDUINO_CLI_DIR ]]; then 
+#  if [[ -z "$ARDUINO_CLI_DIR" ]]; then 
 #    echo -e "${ERROR_COLOUR}Error: arduino-cli not found.${RESET_COLOUR}"
 #    echo
 #    exit 1
@@ -71,7 +72,7 @@ update_arduino_cli_exe() {
 }
 
 install_arduino_cli() {
-  local add_to_path=$1
+  local add_to_path="${1:-false}"
   
   echo -e "${HEADING_COLOUR}...Installing Arduino CLI...${RESET_COLOUR}"
   echo
@@ -85,7 +86,7 @@ install_arduino_cli() {
 
   update_arduino_cli_exe
 
-  if [[ $add_to_path == true ]]; then
+  if [[ "$add_to_path" == "true" ]]; then
     # Add arduino CLI directory to Linux environment path (current session) so it can be executed directly.
     echo ...Adding arduino-cli to the Linux environment path...
     echo
@@ -138,7 +139,7 @@ install_dependencies() {
 }
 
 start_setup() {
-  local add_to_path=$1
+  local add_to_path="${1:-false}"
 
   install_arduino_cli $add_to_path
   install_dependencies
@@ -167,7 +168,7 @@ start_build() {
       [[ "$arg" == "--upload" ]] && upload=true && break
     done
 
-    if [[ $upload == true ]]; then
+    if [[ "$upload" == "true" ]]; then
       break
     fi
   done
@@ -202,7 +203,7 @@ show_help() {
 case "$1" in
 
 "$CMD_SETUP")
-  if [[ $2 == $ARG_PATH ]]; then
+  if [[ "$2" == "$ARG_PATH" ]]; then
     start_setup true
   else
     start_setup false
