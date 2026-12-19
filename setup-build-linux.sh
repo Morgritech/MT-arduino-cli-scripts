@@ -163,9 +163,9 @@ start_build() {
     "$ARDUINO_CLI_EXE" compile -b "${board%$'\r'}" "$SKETCH_DIR" --clean --build-path "$BUILD_DIR/$build_subdir" "${build_args[@]}" # "${build_args[@]}" equivalent to "$@"
 
     # If upload is required, only build and upload for the first defined board.
-    upload=false
+    upload="false"
     for arg in "${build_args[@]}"; do
-      [[ "$arg" == "--upload" ]] && upload=true && break
+      [[ "$arg" == "--upload" ]] && upload="true" && break
     done
 
     if [[ "$upload" == "true" ]]; then
