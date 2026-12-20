@@ -109,7 +109,7 @@ function Install-Dependencies {
   Write-Host "...Installing and setting up project dependencies..." -ForegroundColor $HeadingColour
   Write-Host ""
 
-  Write-Host "...Installing arduino platforms/cores..."
+  Write-Host "...Installing Arduino platforms/cores..."
   Write-Host ""
 
   & $ArduinoCliExe core update-index
@@ -131,7 +131,7 @@ function Install-Dependencies {
 
   Write-Host ""
 
-  Write-Host "...Installing arduino libraries..."
+  Write-Host "...Installing Arduino libraries..."
   Write-Host ""
 
   & $ArduinoCliExe lib update-index

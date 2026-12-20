@@ -88,7 +88,7 @@ install_arduino_cli() {
 
   if [[ "$add_to_path" == "true" ]]; then
     # Add arduino CLI directory to Linux environment path (current session) so it can be executed directly.
-    echo "...Adding arduino-cli to the Linux environment path..."
+    echo "...Adding Arduino CLI to the Linux environment path..."
     echo
 
     PATH="$PATH:$ARDUINO_CLI_DIR" # $PATH already exported by default.
@@ -105,7 +105,7 @@ install_dependencies() {
   echo -e "${HEADING_COLOUR}...Installing and setting up project dependencies...${RESET_COLOUR}"
   echo
 
-  echo "...Installing arduino platforms/cores..."
+  echo "...Installing Arduino platforms/cores..."
   echo
 
   "$ARDUINO_CLI_EXE" core update-index
@@ -126,7 +126,7 @@ install_dependencies() {
 
   [[ -f "$LIBRARIES_FILE" ]] || return
 
-  echo "...Installing arduino libraries..."
+  echo "...Installing Arduino libraries..."
   echo
 
   "$ARDUINO_CLI_EXE" lib update-index
