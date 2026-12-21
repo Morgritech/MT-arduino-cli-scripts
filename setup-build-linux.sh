@@ -69,6 +69,7 @@ update_arduino_cli_exe() {
 #  fi
   
 #  ARDUINO_CLI_EXE="$ARDUINO_CLI_DIR/arduino-cli"
+:
 }
 
 install_arduino_cli() {
@@ -156,6 +157,7 @@ start_build() {
   # Build for multiple boards.
   # Read one line at a time (No spaces or tabs as delimiters).
   for board in $(cat "$BOARDS_FILE"); do
+    echo "Board: $board"
     # Replace ":" with "-" to create the build sub-folder with the board name.
     build_subdir="${board//:/-}"
     # Compile clean (no cache) and use command line args (2nd onwards) if passed to the script.
