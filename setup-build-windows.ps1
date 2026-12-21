@@ -165,6 +165,7 @@ function Start-Build {
   foreach ($Board in Get-Content $BoardsFile) {
     if ([string]::IsNullOrWhiteSpace($Board)) { continue }
 
+    Write-Host "Board: $Board"
     # Replace ":" with "-" to create the build sub-folder with the board name.
     $BuildSubdir = $Board -replace ':','-'
     $BuildPath = Join-Path $BuildDir $BuildSubdir
@@ -209,7 +210,7 @@ $ScriptName $CmdBuild --port COM3 --upload
 
 switch ($args[0]) {
   $CmdSetup { Start-Setup -AddToPath ($args.Count -gt 1 -and $args[1] -eq $ArgPath) }
-  $CmdBuild { Start-Build -BuildArgs $args[1..($args.Count - 1)] }
+  $CmdBuild { Start-Build -BuildArgs @($args | Select-Object -Skip 1) }
   $CmdHelp { Show-Help }
   default {
     Write-Host "Error: Invalid command." -ForegroundColor $ErrorColour
