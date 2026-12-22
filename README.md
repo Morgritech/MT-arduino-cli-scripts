@@ -70,9 +70,7 @@ git submodule update --init --recursive
 If the scripts are updated in this repository, you can bring in the updates to your project by running the following commands:
 
 ``` shell
-cd external/mt-arduino-cli-scripts
-git pull
-cd ../..
+git submodule update --remote external/mt-arduino-cli-scripts
 git add external/mt-arduino-cli-scripts
 git commit -m "Update mt-arduino-cli-scripts submodule to new commit."
 ```
